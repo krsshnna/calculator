@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Tour Package Calculator | Agent Quote Builder</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            950: '#042f24',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981',
+                            100: '#d1fae5',
+                            50: '#ecfdf5',
+                        },
+                        sand: {
+                            50: '#faf8f5',
+                            100: '#f5f0e6',
+                            200: '#ebe2d0',
+                            300: '#dfd0b3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #faf8f5;
+            --surface: #ffffff;
+            --surface-elevated: #f5f0e6;
+            --surface-hover: #ebe2d0;
+            --surface-accent-soft: #ecfdf5;
+            --surface-amber-soft: #fffbeb;
+            --surface-amber-active: #fef3c7;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #ebe2d0;
+            --border-strong: #dfd0b3;
+            --border-accent: #a7f3d0;
+            --border-amber: #fde68a;
+            --accent: #047857;
+            --accent-hover: #065f46;
+            --accent-text: #064e3b;
+            --input-bg: #faf8f5;
+        }
+
+        [data-theme="dark"] {
+            --bg: #090e0c;
+            --surface: #111916;
+            --surface-elevated: #17231e;
+            --surface-hover: #1f2f29;
+            --surface-accent-soft: rgba(16, 185, 129, 0.12);
+            --surface-amber-soft: rgba(245, 158, 11, 0.10);
+            --surface-amber-active: rgba(245, 158, 11, 0.18);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e2d27;
+            --border-strong: #2c4138;
+            --border-accent: #065f46;
+            --border-amber: #78350f;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-text: #6ee7b7;
+            --input-bg: #0d1411;
+        }
+
+        /* Hide default number input spinners for clean stepper UI */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Semantic Theme Surface & Text Utilities */
+        .theme-surface {
+            background-color: var(--surface);
+            border-color: var(--border);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .theme-surface-elevated {
+            background-color: var(--surface-elevated);
+            border-color: var(--border);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .theme-card-item {
+            background-color: var(--input-bg);
+            border-color: var(--border);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-card-active {
+            background-color: var(--surface-accent-soft) !important;
+            border-color: var(--border-accent) !important;
+        }
+        .theme-amber-card {
+            background-color: var(--surface-amber-soft);
+            border-color: var(--border-amber);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-amber-active {
+            background-color: var(--surface-amber-active) !important;
+            border-color: #d97706 !important;
+        }
+        .theme-text-primary {
+            color: var(--text-primary);
+        }
+        .theme-text-secondary {
+            color: var(--text-secondary);
+        }
+        .theme-text-muted {
+            color: var(--text-muted);
+        }
+        .theme-border {
+            border-color: var(--border);
+        }
+        .theme-input {
+            background-color: var(--surface);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-input-alt {
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-input-alt:focus {
+            background-color: var(--surface);
+        }
+        .theme-stepper-btn {
+            background-color: var(--surface);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .theme-stepper-btn:hover {
+            background-color: var(--surface-hover);
+        }
+        .theme-pill-group {
+            background-color: var(--surface-elevated);
+            border-color: var(--border-strong);
+        }
+        .theme-pill-active {
+            background-color: var(--surface);
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+        }
+        .theme-pill-inactive {
+            color: var(--text-secondary);
+        }
+        .theme-pill-inactive:hover {
+            color: var(--text-primary);
+        }
+        .theme-accent-badge {
+            background-color: var(--surface-accent-soft);
+            color: var(--accent-text);
+            border-color: var(--border-accent);
+        }
+
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+    <script>
+        // Apply saved or system theme immediately before paint to avoid flash
+        (function () {
+            const savedTheme = localStorage.getItem('kerala_calc_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', initialTheme);
+        })();
+    </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Top Navigation / Brand Header -->
+    <header class="bg-emerald-950 text-white border-b border-emerald-900 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800/80 border border-emerald-700 flex items-center justify-center text-emerald-300 shadow-inner">
+                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Kerala Tour Calculator</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-800 text-emerald-200 border border-emerald-700">
+                            Agent Pro
+                        </span>
+                    </div>
+                    <p class="text-xs text-emerald-300/80">Instant Itinerary Costing & WhatsApp Quote Builder</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Theme Switcher Button -->
+                <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/80 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-amber-300 hidden"></i>
+                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-200"></i>
+                    <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
+                </button>
+
+                <button id="resetBtnHeader" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/15 text-white border border-white/15 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: Inputs & Configuration (7 cols on lg) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 1. Destinations & Nights Input -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold theme-text-primary text-base">1. Destinations & Stay Nights</h2>
+                                <p class="text-xs theme-text-secondary">Select nights per destination (0 = skip)</p>
+                            </div>
+                        </div>
+                        <span id="badgeTotalNights" class="px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-badge border">
+                            0 Nights
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- Standard Hotel Destinations -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider theme-text-secondary flex items-center gap-1.5">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    Standard Hotel Destinations
+                                </span>
+                                <span class="text-xs theme-text-muted" id="hotelRateBadge">₹2,400 / room / night</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="standardDestinationsGrid">
+                                <!-- Injected dynamically for clean maintainability -->
+                            </div>
+                        </div>
+
+                        <!-- Houseboat Destination -->
+                        <div class="pt-4 border-t theme-border">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                                    <i data-lucide="ship" class="w-3.5 h-3.5 text-amber-500"></i>
+                                    Houseboat Stay
+                                </span>
+                                <span class="text-xs theme-text-muted" id="houseboatRateBadge">₹5,500 / bedroom / night</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl theme-amber-card border flex items-center justify-between gap-3" id="alleppeyCard">
+                                <div class="min-w-0">
+                                    <div class="font-semibold theme-text-primary text-sm flex items-center gap-1.5">
+                                        <span>Alleppey (Houseboat)</span>
+                                        <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-700 dark:text-amber-300">Backwaters</span>
+                                    </div>
+                                    <p class="text-xs theme-text-secondary truncate">Private cruise & overnight stay</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" data-action="decrement" data-dest="alleppey"
+                                        class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center font-bold shadow-xs">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="nights-alleppey" data-dest="alleppey" value="0" min="0" max="30"
+                                        class="w-12 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <button type="button" data-action="increment" data-dest="alleppey"
+                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white font-bold shadow-xs transition">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Room, Houseboat & Guest Configuration -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                                <i data-lucide="users" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold theme-text-primary text-base">2. Rooms, Bedrooms & Guests</h2>
+                                <p class="text-xs theme-text-secondary">Configure occupancy & base accommodation rates</p>
+                            </div>
+                        </div>
+                        <button type="button" id="toggleRatesBtn"
+                            class="inline-flex items-center gap-1 text-xs font-semibold theme-accent-badge hover:opacity-90 px-2.5 py-1.5 rounded-lg border transition">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>Edit Base Rates</span>
+                            <i data-lucide="chevron-down" id="ratesChevron" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- Rooms, Extra Persons, Total Paying Pax -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Rooms / Houseboat Bedrooms -->
+                            <div class="p-3.5 rounded-xl theme-card-item border flex flex-col justify-between">
+                                <label for="roomsInput" class="text-xs font-semibold theme-text-primary mb-1 block">
+                                    Rooms / Bedrooms
+                                </label>
+                                <p class="text-[11px] theme-text-secondary mb-3">Double occupancy base</p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" id="decRooms"
+                                        class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="roomsInput" value="1" min="1" max="50"
+                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <button type="button" id="incRooms"
+                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Extra Persons -->
+                            <div class="p-3.5 rounded-xl theme-card-item border flex flex-col justify-between">
+                                <label for="extraPersonsInput" class="text-xs font-semibold theme-text-primary mb-1 block">
+                                    Extra Persons / Beds
+                                </label>
+                                <p class="text-[11px] theme-text-secondary mb-3">Charged per night</p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" id="decExtra"
+                                        class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="extraPersonsInput" value="0" min="0" max="50"
+                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <button type="button" id="incExtra"
+                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Total Paying Pax (Auto-calculated, editable override) -->
+                            <div class="p-3.5 rounded-xl theme-card-active border flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label for="totalPaxInput" class="text-xs font-semibold theme-text-primary">
+                                        Paying Guests (Pax)
+                                    </label>
+                                    <button type="button" id="syncPaxBtn" title="Reset to (Rooms × 2) + Extra Persons"
+                                        class="hidden text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                                        Auto
+                                    </button>
+                                </div>
+                                <p class="text-[11px] theme-text-secondary mb-3" id="paxHintText">Default: (Rooms × 2) + Extra</p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" id="decPax"
+                                        class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="totalPaxInput" value="2" min="1" max="100"
+                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <button type="button" id="incPax"
+                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Editable Rate Settings -->
+                        <div id="rateSettingsPanel" class="hidden pt-4 border-t theme-border">
+                            <div class="theme-card-item rounded-xl p-4 border space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold uppercase tracking-wider theme-text-secondary">Base Tariff Settings (₹ / Night)</h3>
+                                    <button type="button" id="restoreDefaultRatesBtn" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium hover:underline">
+                                        Restore Defaults (2400 / 5500 / 750)
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="hotelBaseRateInput" class="block text-xs font-medium theme-text-secondary mb-1">
+                                            Standard Hotel / Room
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
+                                            <input type="number" id="hotelBaseRateInput" value="2400" min="0" step="100"
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="houseboatBaseRateInput" class="block text-xs font-medium theme-text-secondary mb-1">
+                                            Alleppey Houseboat / Bed
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
+                                            <input type="number" id="houseboatBaseRateInput" value="5500" min="0" step="100"
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="extraPersonRateInput" class="block text-xs font-medium theme-text-secondary mb-1">
+                                            Extra Person Rate
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
+                                            <input type="number" id="extraPersonRateInput" value="750" min="0" step="50"
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Flexible Cab Pricing -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                                <i data-lucide="car" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold theme-text-primary text-base">3. Cab & Transfer Pricing</h2>
+                                <p class="text-xs theme-text-secondary">Client-specific vehicle pricing & notes</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode Toggle Pills -->
+                        <div class="inline-flex p-1 rounded-xl theme-pill-group border">
+                            <button type="button" id="cabModeTotalBtn"
+                                class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition">
+                                Total Trip Cost
+                            </button>
+                            <button type="button" id="cabModePerDayBtn"
+                                class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition">
+                                Per-Day × Days
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Mode A: Total Cab Cost -->
+                        <div id="cabTotalModeContainer">
+                            <label for="cabTotalInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
+                                Total Cab Cost for Entire Trip (₹)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
+                                <input type="number" id="cabTotalInput" value="0" min="0" step="100" placeholder="0"
+                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                        </div>
+
+                        <!-- Mode B: Per-Day Cab Rate -->
+                        <div id="cabPerDayModeContainer" class="hidden space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label for="cabPerDayInput" class="text-xs font-semibold theme-text-primary">
+                                    Per-Day Cab Rate (₹)
+                                </label>
+                                <span class="text-xs font-medium theme-accent-badge px-2 py-0.5 rounded-md border" id="cabDaysMultiplierLabel">
+                                    × 0 Trip Days = ₹0
+                                </span>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
+                                <input type="number" id="cabPerDayInput" value="0" min="0" step="100" placeholder="0"
+                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                            <p class="text-[11px] theme-text-secondary">Automatically multiplied by Total Trip Days (Total Nights + 1).</p>
+                        </div>
+
+                        <!-- Optional Vehicle Type / Notes -->
+                        <div>
+                            <label for="vehicleNotesInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
+                                Vehicle Type & Transfer Notes <span class="theme-text-muted font-normal">(Optional)</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="file-text" class="w-4 h-4 theme-text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="vehicleNotesInput" placeholder="Enter vehicle type and pickup/drop details"
+                                    class="w-full pl-10 pr-4 py-2.5 text-sm theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Optional Add-ons & Agent Margin -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                            <i data-lucide="badge-indian-rupee" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">4. Add-ons & Agent Profit Margin</h2>
+                            <p class="text-xs theme-text-secondary">Sightseeing extras & your agency markup</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Extra Sightseeing / Misc Charges -->
+                        <div>
+                            <label for="addonsInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
+                                Sightseeing / Tickets / Misc (₹)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
+                                <input type="number" id="addonsInput" value="0" min="0" step="100" placeholder="0"
+                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                            <p class="text-[11px] theme-text-secondary mt-1">Optional activity & entry ticket charges</p>
+                        </div>
+
+                        <!-- Agent Markup / Profit Margin -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="marginInput" class="text-xs font-semibold theme-text-primary">
+                                    Agent Markup / Margin
+                                </label>
+                                <div class="inline-flex rounded-lg theme-pill-group p-0.5 border">
+                                    <button type="button" id="marginTypeFixedBtn"
+                                        class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition">
+                                        ₹ Fixed
+                                    </button>
+                                    <button type="button" id="marginTypePercentBtn"
+                                        class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition">
+                                        % Pct
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <span id="marginPrefixSymbol" class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
+                                <input type="number" id="marginInput" value="0" min="0" step="1" placeholder="0"
+                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                            <p class="text-[11px] theme-text-secondary mt-1" id="marginCalculatedHint">Added directly to package total</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Sticky Live Quote Summary Box (5 cols on lg) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+                <section class="bg-emerald-950 text-white rounded-2xl shadow-xl border border-emerald-800/80 overflow-hidden">
+                    <!-- Summary Header -->
+                    <div class="px-5 py-4 bg-emerald-900/70 border-b border-emerald-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 block">Live Package Estimate</span>
+                            <h2 class="font-display font-bold text-lg text-white">Quote Summary</h2>
+                        </div>
+                        <div class="text-right">
+                            <span id="summaryDurationBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-800 text-emerald-100 border border-emerald-600/60">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i>
+                                0 Nights / 0 Days
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Active Route Pill Bar -->
+                    <div class="px-5 py-3 bg-emerald-900/30 border-b border-emerald-800/50">
+                        <div id="activeRouteDisplay" class="text-xs text-emerald-200/90 leading-relaxed">
+                            <span class="text-emerald-400/70 italic">Select nights at any destination to build route...</span>
+                        </div>
+                    </div>
+
+                    <!-- Cost Breakdown List -->
+                    <div class="p-5 space-y-3.5 text-sm">
+                        <!-- Nights & Occupancy Quick Stats -->
+                        <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-emerald-900/40 border border-emerald-800/60 text-center">
+                            <div>
+                                <span class="block text-[11px] text-emerald-300/80">Hotel Nights</span>
+                                <span id="statHotelNights" class="font-bold text-base text-white">0</span>
+                            </div>
+                            <div class="border-x border-emerald-800/70">
+                                <span class="block text-[11px] text-emerald-300/80">Houseboat</span>
+                                <span id="statHouseboatNights" class="font-bold text-base text-amber-300">0</span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-emerald-300/80">Rooms / Extra</span>
+                                <span id="statRoomsExtra" class="font-bold text-base text-white">1R + 0E</span>
+                            </div>
+                        </div>
+
+                        <!-- Line Items -->
+                        <div class="space-y-2.5 pt-1">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-emerald-100 font-medium">Standard Hotels</span>
+                                    <span id="hotelFormulaHint" class="block text-[11px] text-emerald-300/70">0 nights × ₹2,400/night</span>
+                                </div>
+                                <span id="costHotel" class="font-semibold text-white tabular-nums">₹0</span>
+                            </div>
+
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-emerald-100 font-medium">Alleppey Houseboat</span>
+                                    <span id="houseboatFormulaHint" class="block text-[11px] text-emerald-300/70">0 nights × ₹5,500/night</span>
+                                </div>
+                                <span id="costHouseboat" class="font-semibold text-white tabular-nums">₹0</span>
+                            </div>
+
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-emerald-100 font-medium">Cab & Transfers</span>
+                                    <span id="cabFormulaHint" class="block text-[11px] text-emerald-300/70">Total trip cab charge</span>
+                                </div>
+                                <span id="costCab" class="font-semibold text-white tabular-nums">₹0</span>
+                            </div>
+
+                            <div id="rowAddons" class="hidden flex items-center justify-between gap-2">
+                                <span class="text-emerald-100 font-medium">Sightseeing / Add-ons</span>
+                                <span id="costAddons" class="font-semibold text-white tabular-nums">₹0</span>
+                            </div>
+
+                            <div id="rowMargin" class="hidden flex items-center justify-between gap-2 text-emerald-300">
+                                <span id="marginRowLabel" class="font-medium">Agent Margin</span>
+                                <span id="costMargin" class="font-semibold tabular-nums">+ ₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="border-t border-emerald-800/80 pt-4 mt-2">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider font-semibold text-emerald-300 block">Grand Total Package</span>
+                                    <span class="text-[11px] text-emerald-300/70">All-inclusive client quote</span>
+                                </div>
+                                <span id="grandTotalDisplay" class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight tabular-nums">
+                                    ₹0
+                                </span>
+                            </div>
+
+                            <!-- Per-Person Highlight Pill -->
+                            <div class="mt-3 p-3 rounded-xl bg-emerald-900/70 border border-emerald-700/70 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-300"></i>
+                                    <span class="text-xs font-medium text-emerald-100">
+                                        Per-Person Price <span id="paxCountLabel" class="text-emerald-300">(2 Pax)</span>
+                                    </span>
+                                </div>
+                                <span id="perPersonDisplay" class="font-display font-bold text-lg text-amber-300 tabular-nums">
+                                    ₹0
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-2 space-y-2.5">
+                            <button type="button" id="copyQuoteBtn"
+                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-emerald-950 font-display font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Copy Client Quote (WhatsApp)</span>
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="previewQuoteBtn"
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/70 font-medium text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    <span>Preview Quote</span>
+                                </button>
+                                <button type="button" id="resetBtnSummary"
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-800/80 font-medium text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>Reset All</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WhatsApp Quote Preview Modal -->
+    <div id="quotePreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
+        <div class="theme-surface rounded-2xl max-w-lg w-full shadow-2xl border overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div class="px-5 py-4 bg-emerald-950 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
+                    <h3 class="font-display font-bold text-base">WhatsApp Quote Preview</h3>
+                </div>
+                <button type="button" id="closeModalBtn" class="p-1 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div class="theme-card-item rounded-xl p-4 border max-h-80 overflow-y-auto">
+                    <pre id="quotePreviewText" class="whitespace-pre-wrap font-sans text-xs sm:text-sm theme-text-primary leading-relaxed"></pre>
+                </div>
+                <div class="mt-4 flex items-center justify-end gap-2.5">
+                    <button type="button" id="closeModalSecondaryBtn"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold theme-text-secondary hover:opacity-80 transition">
+                        Close
+                    </button>
+                    <button type="button" id="copyFromModalBtn"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white flex items-center gap-2 shadow-sm transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy to Clipboard</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast Notification -->
+    <div id="toastNotification"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">Client quote copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Kerala Tour Package Price Calculator
+         * Clean state-driven architecture with Light/Dark theme persistence,
+         * Indian Rupee (en-IN) formatting, and WhatsApp-ready quote generation.
+         */
+
+        // Theme Management
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('kerala_calc_theme', theme);
+
+            const sunIcon = document.getElementById('themeIconSun');
+            const moonIcon = document.getElementById('themeIconMoon');
+            const label = document.getElementById('themeToggleLabel');
+
+            if (sunIcon && moonIcon && label) {
+                if (theme === 'dark') {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                    label.textContent = 'Light';
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                    label.textContent = 'Dark';
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+        }
+
+        // Standard Hotel Destinations metadata
+        const STANDARD_DESTINATIONS = [
+            { id: 'kochi', name: 'Kochi', tag: 'Port & Heritage' },
+            { id: 'munnar', name: 'Munnar', tag: 'Tea Hills' },
+            { id: 'thekkady', name: 'Thekkady', tag: 'Wildlife & Spice' },
+            { id: 'varkala', name: 'Varkala', tag: 'Cliff Beach' },
+            { id: 'kollam', name: 'Kollam', tag: 'Ashtamudi Lake' },
+            { id: 'trivandrum', name: 'Trivandrum', tag: 'Capital & Kovalam' }
+        ];
+
+        // Default application state
+        const getDefaultState = () => ({
+            nights: {
+                kochi: 0,
+                munnar: 0,
+                thekkady: 0,
+                varkala: 0,
+                kollam: 0,
+                trivandrum: 0,
+                alleppey: 0
+            },
+            rooms: 1,
+            extraPersons: 0,
+            totalPax: 2,
+            paxManuallyOverridden: false,
+            rates: {
+                hotelBase: 2400,
+                houseboatBase: 5500,
+                extraPerson: 750
+            },
+            cabMode: 'total', // 'total' | 'perDay'
+            cabTotalCost: 0,
+            cabPerDayRate: 0,
+            vehicleNotes: '',
+            addonsCost: 0,
+            marginType: 'fixed', // 'fixed' | 'percent'
+            marginValue: 0
+        });
+
+        let state = getDefaultState();
+
+        // Format number as Indian Rupees (e.g. ₹14,500)
+        function formatINR(amount) {
+            const rounded = Math.round(Number(amount) || 0);
+            return '₹' + rounded.toLocaleString('en-IN');
+        }
+
+        // Render Standard Destination Cards
+        function renderStandardDestinations() {
+            const container = document.getElementById('standardDestinationsGrid');
+            container.innerHTML = STANDARD_DESTINATIONS.map(dest => `
+                <div id="card-${dest.id}" class="p-3 rounded-xl theme-card-item border flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="font-semibold theme-text-primary text-sm truncate">${dest.name}</div>
+                        <div class="text-[11px] theme-text-secondary truncate">${dest.tag}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-action="decrement" data-dest="${dest.id}" aria-label="Decrease ${dest.name} nights"
+                            class="w-8 h-8 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
+                            <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <input type="number" id="nights-${dest.id}" data-dest="${dest.id}" value="0" min="0" max="30"
+                            aria-label="${dest.name} nights"
+                            class="w-11 h-8 text-center text-sm font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <button type="button" data-action="increment" data-dest="${dest.id}" aria-label="Increase ${dest.name} nights"
+                            class="w-8 h-8 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Core Pricing Calculation Engine
+        function calculateTotals() {
+            const hotelNights = STANDARD_DESTINATIONS.reduce((sum, d) => sum + (state.nights[d.id] || 0), 0);
+            const houseboatNights = state.nights.alleppey || 0;
+            const totalNights = hotelNights + houseboatNights;
+            const totalDays = totalNights > 0 ? totalNights + 1 : 0;
+
+            const rooms = Math.max(1, state.rooms);
+            const extraPersons = Math.max(0, state.extraPersons);
+
+            // Standard Hotel Cost = Hotel Nights × [(Rooms × Hotel Base Rate) + (Extra Persons × Extra Person Rate)]
+            const hotelPerNightRate = (rooms * state.rates.hotelBase) + (extraPersons * state.rates.extraPerson);
+            const totalHotelCost = hotelNights * hotelPerNightRate;
+
+            // Houseboat Cost = Alleppey Nights × [(Rooms × Houseboat Base Rate) + (Extra Persons × Extra Person Rate)]
+            const houseboatPerNightRate = (rooms * state.rates.houseboatBase) + (extraPersons * state.rates.extraPerson);
+            const totalHouseboatCost = houseboatNights * houseboatPerNightRate;
+
+            // Cab Cost
+            const totalCabCost = state.cabMode === 'total'
+                ? Math.max(0, state.cabTotalCost)
+                : Math.max(0, state.cabPerDayRate) * totalDays;
+
+            // Add-ons
+            const addonsCost = Math.max(0, state.addonsCost);
+
+            // Base Subtotal before Agent Margin
+            const baseSubtotal = totalHotelCost + totalHouseboatCost + totalCabCost + addonsCost;
+
+            // Agent Margin
+            let marginAmount = 0;
+            if (state.marginValue > 0) {
+                if (state.marginType === 'fixed') {
+                    marginAmount = state.marginValue;
+                } else {
+                    marginAmount = (baseSubtotal * state.marginValue) / 100;
+                }
+            }
+
+            const grandTotal = baseSubtotal + marginAmount;
+            const payingPax = Math.max(1, state.totalPax);
+            const perPersonPrice = grandTotal / payingPax;
+
+            return {
+                hotelNights,
+                houseboatNights,
+                totalNights,
+                totalDays,
+                rooms,
+                extraPersons,
+                hotelPerNightRate,
+                totalHotelCost,
+                houseboatPerNightRate,
+                totalHouseboatCost,
+                totalCabCost,
+                addonsCost,
+                marginAmount,
+                grandTotal,
+                payingPax,
+                perPersonPrice
+            };
+        }
+
+        // Update UI elements to match state & calculations
+        function updateUI() {
+            const calc = calculateTotals();
+
+            // Sync destination inputs & active highlight styling
+            STANDARD_DESTINATIONS.forEach(dest => {
+                const val = state.nights[dest.id];
+                const input = document.getElementById(`nights-${dest.id}`);
+                const card = document.getElementById(`card-${dest.id}`);
+                if (input && Number(input.value) !== val) input.value = val;
+                if (card) {
+                    if (val > 0) {
+                        card.classList.add('theme-card-active');
+                    } else {
+                        card.classList.remove('theme-card-active');
+                    }
+                }
+            });
+
+            // Sync Alleppey
+            const alleppeyInput = document.getElementById('nights-alleppey');
+            const alleppeyCard = document.getElementById('alleppeyCard');
+            if (alleppeyInput && Number(alleppeyInput.value) !== state.nights.alleppey) {
+                alleppeyInput.value = state.nights.alleppey;
+            }
+            if (alleppeyCard) {
+                if (state.nights.alleppey > 0) {
+                    alleppeyCard.classList.add('theme-amber-active');
+                } else {
+                    alleppeyCard.classList.remove('theme-amber-active');
+                }
+            }
+
+            // Rooms, Extra, Pax
+            document.getElementById('roomsInput').value = state.rooms;
+            document.getElementById('extraPersonsInput').value = state.extraPersons;
+            document.getElementById('totalPaxInput').value = state.totalPax;
+
+            const syncPaxBtn = document.getElementById('syncPaxBtn');
+            const paxHintText = document.getElementById('paxHintText');
+            const defaultPax = (state.rooms * 2) + state.extraPersons;
+            if (state.paxManuallyOverridden && state.totalPax !== defaultPax) {
+                syncPaxBtn.classList.remove('hidden');
+                paxHintText.textContent = `Custom override (Default: ${defaultPax})`;
+            } else {
+                syncPaxBtn.classList.add('hidden');
+                paxHintText.textContent = `Default: (Rooms × 2) + Extra`;
+            }
+
+            // Rate badges & inputs
+            document.getElementById('hotelRateBadge').textContent = `${formatINR(state.rates.hotelBase)} / room / night`;
+            document.getElementById('houseboatRateBadge').textContent = `${formatINR(state.rates.houseboatBase)} / bedroom / night`;
+            document.getElementById('hotelBaseRateInput').value = state.rates.hotelBase;
+            document.getElementById('houseboatBaseRateInput').value = state.rates.houseboatBase;
+            document.getElementById('extraPersonRateInput').value = state.rates.extraPerson;
+
+            // Cab Mode UI
+            const cabTotalBtn = document.getElementById('cabModeTotalBtn');
+            const cabPerDayBtn = document.getElementById('cabModePerDayBtn');
+            const cabTotalContainer = document.getElementById('cabTotalModeContainer');
+            const cabPerDayContainer = document.getElementById('cabPerDayModeContainer');
+
+            if (state.cabMode === 'total') {
+                cabTotalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition';
+                cabPerDayBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition';
+                cabTotalContainer.classList.remove('hidden');
+                cabPerDayContainer.classList.add('hidden');
+            } else {
+                cabPerDayBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition';
+                cabTotalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition';
+                cabPerDayContainer.classList.remove('hidden');
+                cabTotalContainer.classList.add('hidden');
+            }
+
+            document.getElementById('cabDaysMultiplierLabel').textContent =
+                `× ${calc.totalDays} Trip Day${calc.totalDays === 1 ? '' : 's'} = ${formatINR(calc.totalCabCost)}`;
+
+            // Margin UI
+            const marginFixedBtn = document.getElementById('marginTypeFixedBtn');
+            const marginPercentBtn = document.getElementById('marginTypePercentBtn');
+            const marginPrefix = document.getElementById('marginPrefixSymbol');
+            const marginHint = document.getElementById('marginCalculatedHint');
+
+            if (state.marginType === 'fixed') {
+                marginFixedBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition';
+                marginPercentBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition';
+                marginPrefix.textContent = '₹';
+                marginHint.textContent = 'Fixed markup added to package total';
+            } else {
+                marginPercentBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition';
+                marginFixedBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition';
+                marginPrefix.textContent = '%';
+                marginHint.textContent = state.marginValue > 0
+                    ? `${state.marginValue}% markup = +${formatINR(calc.marginAmount)}`
+                    : 'Percentage calculated on subtotal';
+            }
+
+            // Badges & Summary Box
+            const durationText = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'} / ${calc.totalDays} Day${calc.totalDays === 1 ? '' : 's'}`;
+            document.getElementById('badgeTotalNights').textContent = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'}`;
+            document.getElementById('summaryDurationBadge').innerHTML = `
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i>
+                ${durationText}
+            `;
+
+            // Active Route Pill Bar
+            const activeStops = [];
+            STANDARD_DESTINATIONS.forEach(d => {
+                if (state.nights[d.id] > 0) {
+                    activeStops.push(`${d.name} (${state.nights[d.id]}N)`);
+                }
+            });
+            if (state.nights.alleppey > 0) {
+                activeStops.push(`Alleppey Houseboat (${state.nights.alleppey}N)`);
+            }
+
+            const routeContainer = document.getElementById('activeRouteDisplay');
+            if (activeStops.length > 0) {
+                routeContainer.innerHTML = `<span class="font-semibold text-emerald-300">Route:</span> ` +
+                    activeStops.map(stop => `<span class="inline-block bg-emerald-800/80 text-white px-2 py-0.5 rounded-md text-[11px] font-medium mr-1 mb-1 border border-emerald-700/70">${stop}</span>`).join(' → ');
+            } else {
+                routeContainer.innerHTML = `<span class="text-emerald-400/70 italic">Select nights at any destination to build route...</span>`;
+            }
+
+            // Summary Stats
+            document.getElementById('statHotelNights').textContent = calc.hotelNights;
+            document.getElementById('statHouseboatNights').textContent = calc.houseboatNights;
+            document.getElementById('statRoomsExtra').textContent = `${calc.rooms}R + ${calc.extraPersons}E`;
+
+            // Line Item Costs & Formulas
+            document.getElementById('hotelFormulaHint').textContent =
+                `${calc.hotelNights} night${calc.hotelNights === 1 ? '' : 's'} × ${formatINR(calc.hotelPerNightRate)}/night`;
+            document.getElementById('costHotel').textContent = formatINR(calc.totalHotelCost);
+
+            document.getElementById('houseboatFormulaHint').textContent =
+                `${calc.houseboatNights} night${calc.houseboatNights === 1 ? '' : 's'} × ${formatINR(calc.houseboatPerNightRate)}/night`;
+            document.getElementById('costHouseboat').textContent = formatINR(calc.totalHouseboatCost);
+
+            document.getElementById('cabFormulaHint').textContent = state.cabMode === 'total'
+                ? (state.vehicleNotes ? state.vehicleNotes : 'Total trip cab charge')
+                : `${formatINR(state.cabPerDayRate)}/day × ${calc.totalDays} day${calc.totalDays === 1 ? '' : 's'}`;
+            document.getElementById('costCab').textContent = formatINR(calc.totalCabCost);
+
+            // Conditional Add-ons Row
+            const rowAddons = document.getElementById('rowAddons');
+            if (calc.addonsCost > 0) {
+                rowAddons.classList.remove('hidden');
+                document.getElementById('costAddons').textContent = formatINR(calc.addonsCost);
+            } else {
+                rowAddons.classList.add('hidden');
+            }
+
+            // Conditional Margin Row
+            const rowMargin = document.getElementById('rowMargin');
+            if (calc.marginAmount > 0) {
+                rowMargin.classList.remove('hidden');
+                document.getElementById('marginRowLabel').textContent = state.marginType === 'percent'
+                    ? `Agent Margin (${state.marginValue}%)`
+                    : 'Agent Margin';
+                document.getElementById('costMargin').textContent = `+ ${formatINR(calc.marginAmount)}`;
+            } else {
+                rowMargin.classList.add('hidden');
+            }
+
+            // Grand Total & Per-Person
+            document.getElementById('grandTotalDisplay').textContent = formatINR(calc.grandTotal);
+            document.getElementById('paxCountLabel').textContent = `(${calc.payingPax} Pax)`;
+            document.getElementById('perPersonDisplay').textContent = formatINR(calc.perPersonPrice);
+
+            lucide.createIcons();
+        }
+
+        // Generate Formatted WhatsApp-Ready Client Quote
+        function generateWhatsAppQuote() {
+            const calc = calculateTotals();
+
+            const itineraryLines = [];
+            STANDARD_DESTINATIONS.forEach(dest => {
+                const n = state.nights[dest.id];
+                if (n > 0) {
+                    itineraryLines.push(`• *${dest.name}*: ${n} Night${n > 1 ? 's' : ''} (Hotel)`);
+                }
+            });
+            if (state.nights.alleppey > 0) {
+                const n = state.nights.alleppey;
+                itineraryLines.push(`• *Alleppey*: ${n} Night${n > 1 ? 's' : ''} (Private Houseboat)`);
+            }
+
+            const itinerarySection = itineraryLines.length > 0
+                ? itineraryLines.join('\n')
+                : '• Custom Kerala Itinerary (Destinations TBD)';
+
+            const durationStr = calc.totalNights > 0
+                ? `${calc.totalNights} Night${calc.totalNights > 1 ? 's' : ''} / ${calc.totalDays} Day${calc.totalDays > 1 ? 's' : ''}`
+                : 'Custom Duration';
+
+            const occupancyParts = [`${calc.rooms} Double Room${calc.rooms > 1 ? 's' : ''}`];
+            if (calc.extraPersons > 0) {
+                occupancyParts.push(`${calc.extraPersons} Extra Person${calc.extraPersons > 1 ? 's' : ''}`);
+            }
+
+            const vehicleLine = state.vehicleNotes.trim()
+                ? `• *Transport*: ${state.vehicleNotes.trim()}`
+                : (calc.totalCabCost > 0 ? '• *Transport*: Private AC Cab for all transfers & sightseeing' : '');
+
+            const inclusions = [
+                '• Daily Breakfast at Hotels',
+                calc.houseboatNights > 0 ? '• All Meals (Lunch, Evening Tea/Snacks, Dinner & Breakfast) on Alleppey Houseboat' : null,
+                vehicleLine || null,
+                calc.addonsCost > 0 ? '• Sightseeing / Entry Tickets & Add-ons included' : null,
+                '• Toll, Parking, Driver Bata & Fuel Charges'
+            ].filter(Boolean).join('\n');
+
+            return `🌴 *KERALA TOUR PACKAGE QUOTE* 🌴
+━━━━━━━━━━━━━━━━━━━━
+🗓️ *Duration:* ${durationStr}
+👥 *Guests:* ${calc.payingPax} Pax (${occupancyParts.join(' + ')})
+
+📍 *STAYS & ITINERARY:*
+${itinerarySection}
+
+✅ *PACKAGE INCLUSIONS:*
+${inclusions}
+
+💰 *PACKAGE TARIFF:*
+• *Total Package Cost:* *${formatINR(calc.grandTotal)}*
+• *Per-Person Cost:* *${formatINR(calc.perPersonPrice)}* / person
+
+_Rates are subject to availability at the time of confirmation. Let us know if you would like any customization!_ ✨`;
+        }
+
+        // Copy text reliably using Clipboard API with execCommand fallback
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('WhatsApp client quote copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('WhatsApp client quote copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically. Use Preview Quote.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        // Recalculate default pax unless overridden
+        function syncDefaultPaxIfNeeded() {
+            if (!state.paxManuallyOverridden) {
+                state.totalPax = (state.rooms * 2) + state.extraPersons;
+            }
+        }
+
+        // Reset entire form to clean defaults
+        function resetAll() {
+            state = getDefaultState();
+            document.getElementById('cabTotalInput').value = 0;
+            document.getElementById('cabPerDayInput').value = 0;
+            document.getElementById('vehicleNotesInput').value = '';
+            document.getElementById('addonsInput').value = 0;
+            document.getElementById('marginInput').value = 0;
+            updateUI();
+            showToast('Calculator reset to defaults');
+        }
+
+        // Attach Event Listeners
+        function bindEvents() {
+            // Theme Switcher
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+            // Destination +/- steppers & direct input
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-dest]');
+                if (!btn) return;
+                const dest = btn.dataset.dest;
+                const action = btn.dataset.action;
+                const current = state.nights[dest] || 0;
+                if (action === 'increment') {
+                    state.nights[dest] = Math.min(30, current + 1);
+                } else if (action === 'decrement') {
+                    state.nights[dest] = Math.max(0, current - 1);
+                }
+                updateUI();
+            });
+
+            document.addEventListener('input', (e) => {
+                if (e.target.matches('input[data-dest]')) {
+                    const dest = e.target.dataset.dest;
+                    const val = Math.max(0, Math.min(30, parseInt(e.target.value, 10) || 0));
+                    state.nights[dest] = val;
+                    updateUI();
+                }
+            });
+
+            // Rooms steppers & input
+            document.getElementById('decRooms').addEventListener('click', () => {
+                state.rooms = Math.max(1, state.rooms - 1);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+            document.getElementById('incRooms').addEventListener('click', () => {
+                state.rooms = Math.min(50, state.rooms + 1);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+            document.getElementById('roomsInput').addEventListener('input', (e) => {
+                state.rooms = Math.max(1, parseInt(e.target.value, 10) || 1);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+
+            // Extra Persons steppers & input
+            document.getElementById('decExtra').addEventListener('click', () => {
+                state.extraPersons = Math.max(0, state.extraPersons - 1);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+            document.getElementById('incExtra').addEventListener('click', () => {
+                state.extraPersons = Math.min(50, state.extraPersons + 1);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+            document.getElementById('extraPersonsInput').addEventListener('input', (e) => {
+                state.extraPersons = Math.max(0, parseInt(e.target.value, 10) || 0);
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+
+            // Total Paying Pax steppers & input
+            document.getElementById('decPax').addEventListener('click', () => {
+                state.paxManuallyOverridden = true;
+                state.totalPax = Math.max(1, state.totalPax - 1);
+                updateUI();
+            });
+            document.getElementById('incPax').addEventListener('click', () => {
+                state.paxManuallyOverridden = true;
+                state.totalPax = Math.min(100, state.totalPax + 1);
+                updateUI();
+            });
+            document.getElementById('totalPaxInput').addEventListener('input', (e) => {
+                state.paxManuallyOverridden = true;
+                state.totalPax = Math.max(1, parseInt(e.target.value, 10) || 1);
+                updateUI();
+            });
+            document.getElementById('syncPaxBtn').addEventListener('click', () => {
+                state.paxManuallyOverridden = false;
+                syncDefaultPaxIfNeeded();
+                updateUI();
+            });
+
+            // Collapsible Base Rate Settings
+            document.getElementById('toggleRatesBtn').addEventListener('click', () => {
+                const panel = document.getElementById('rateSettingsPanel');
+                const chevron = document.getElementById('ratesChevron');
+                panel.classList.toggle('hidden');
+                chevron.classList.toggle('rotate-180');
+            });
+
+            document.getElementById('restoreDefaultRatesBtn').addEventListener('click', () => {
+                state.rates.hotelBase = 2400;
+                state.rates.houseboatBase = 5500;
+                state.rates.extraPerson = 750;
+                updateUI();
+                showToast('Base tariff rates restored to defaults');
+            });
+
+            document.getElementById('hotelBaseRateInput').addEventListener('input', (e) => {
+                state.rates.hotelBase = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+            document.getElementById('houseboatBaseRateInput').addEventListener('input', (e) => {
+                state.rates.houseboatBase = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+            document.getElementById('extraPersonRateInput').addEventListener('input', (e) => {
+                state.rates.extraPerson = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+
+            // Cab Mode Toggles & Inputs
+            document.getElementById('cabModeTotalBtn').addEventListener('click', () => {
+                state.cabMode = 'total';
+                updateUI();
+            });
+            document.getElementById('cabModePerDayBtn').addEventListener('click', () => {
+                state.cabMode = 'perDay';
+                updateUI();
+            });
+            document.getElementById('cabTotalInput').addEventListener('input', (e) => {
+                state.cabTotalCost = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+            document.getElementById('cabPerDayInput').addEventListener('input', (e) => {
+                state.cabPerDayRate = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+            document.getElementById('vehicleNotesInput').addEventListener('input', (e) => {
+                state.vehicleNotes = e.target.value;
+                updateUI();
+            });
+
+            // Add-ons & Agent Margin
+            document.getElementById('addonsInput').addEventListener('input', (e) => {
+                state.addonsCost = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+            document.getElementById('marginTypeFixedBtn').addEventListener('click', () => {
+                state.marginType = 'fixed';
+                updateUI();
+            });
+            document.getElementById('marginTypePercentBtn').addEventListener('click', () => {
+                state.marginType = 'percent';
+                updateUI();
+            });
+            document.getElementById('marginInput').addEventListener('input', (e) => {
+                state.marginValue = Math.max(0, parseFloat(e.target.value) || 0);
+                updateUI();
+            });
+
+            // Copy Quote, Preview Modal, Reset & Sample Preset
+            document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+                const quote = generateWhatsAppQuote();
+                copyTextToClipboard(quote);
+            });
+
+            const modal = document.getElementById('quotePreviewModal');
+            document.getElementById('previewQuoteBtn').addEventListener('click', () => {
+                document.getElementById('quotePreviewText').textContent = generateWhatsAppQuote();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('closeModalSecondaryBtn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.getElementById('copyFromModalBtn').addEventListener('click', () => {
+                copyTextToClipboard(generateWhatsAppQuote());
+                closeModal();
+            });
+
+            document.getElementById('resetBtnHeader').addEventListener('click', resetAll);
+            document.getElementById('resetBtnSummary').addEventListener('click', resetAll);
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(currentTheme);
+            renderStandardDestinations();
+            bindEvents();
+            updateUI();
+        });
+    </script>
+</body>
+</html>
