@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kerala Tour Package Calculator | Agent Quote Builder</title>
+    <title>CalQuick</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -17,25 +17,36 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                         display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         emerald: {
-                            950: '#042f24',
-                            900: '#064e3b',
-                            800: '#065f46',
-                            700: '#047857',
-                            600: '#059669',
-                            500: '#10b981',
-                            100: '#d1fae5',
-                            50: '#ecfdf5',
+                            950: '#04291C',
+                            900: '#083E2B',
+                            800: '#0A4E36',
+                            700: '#0D5C3E',
+                            600: '#127A53',
+                            500: '#22B57B',
+                            400: '#4AD29B',
+                            300: '#88E5BE',
+                            100: '#D6F5E8',
+                            50: '#EFFBF6',
                         },
-                        sand: {
-                            50: '#faf8f5',
-                            100: '#f5f0e6',
-                            200: '#ebe2d0',
-                            300: '#dfd0b3',
+                        kasavu: {
+                            50: '#FAF7EE',
+                            100: '#FBF3DC',
+                            200: '#E8CFA0',
+                            400: '#E6B84C',
+                            500: '#C5911B',
+                            600: '#9E7110',
+                        },
+                        teal: {
+                            700: '#0E6B6E',
+                            600: '#138589',
+                            500: '#22A8AD',
                         }
                     }
                 }
@@ -44,45 +55,65 @@
     </script>
     <style>
         :root {
-            --bg: #faf8f5;
-            --surface: #ffffff;
-            --surface-elevated: #f5f0e6;
-            --surface-hover: #ebe2d0;
-            --surface-accent-soft: #ecfdf5;
-            --surface-amber-soft: #fffbeb;
-            --surface-amber-active: #fef3c7;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
-            --border: #ebe2d0;
-            --border-strong: #dfd0b3;
-            --border-accent: #a7f3d0;
-            --border-amber: #fde68a;
-            --accent: #047857;
-            --accent-hover: #065f46;
-            --accent-text: #064e3b;
-            --input-bg: #faf8f5;
+            /* Light Theme: Kasavu Cream, Backwater Emerald & Traditional Gold */
+            --bg: #FAF7EE;
+            --bg-radial-1: rgba(13, 92, 62, 0.055);
+            --bg-radial-2: rgba(197, 145, 27, 0.075);
+            --surface: #FFFDF8;
+            --surface-elevated: #F2F5EC;
+            --surface-hover: #E7EDE0;
+            --surface-accent-soft: #EBF6F1;
+            --surface-gold-soft: #FBF3DC;
+            --surface-gold-active: #F6E6BD;
+            --surface-teal-soft: #EAF5F5;
+            --surface-teal-active: #D5ECEC;
+            --text-primary: #132A20;
+            --text-secondary: #4D665A;
+            --text-muted: #7C9287;
+            --border: #E4DEC9;
+            --border-strong: #D3C9AC;
+            --border-accent: #9FD4BE;
+            --border-gold: #E8CFA0;
+            --border-teal: #9BD0D2;
+            --primary: #0D5C3E;
+            --primary-hover: #09462F;
+            --primary-text: #0D5C3E;
+            --gold: #C5911B;
+            --gold-text: #8C630B;
+            --teal: #0E6B6E;
+            --teal-text: #0E6B6E;
+            --input-bg: #F8F5EB;
         }
 
         [data-theme="dark"] {
-            --bg: #090e0c;
-            --surface: #111916;
-            --surface-elevated: #17231e;
-            --surface-hover: #1f2f29;
-            --surface-accent-soft: rgba(16, 185, 129, 0.12);
-            --surface-amber-soft: rgba(245, 158, 11, 0.10);
-            --surface-amber-active: rgba(245, 158, 11, 0.18);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border: #1e2d27;
-            --border-strong: #2c4138;
-            --border-accent: #065f46;
-            --border-amber: #78350f;
-            --accent: #10b981;
-            --accent-hover: #059669;
-            --accent-text: #6ee7b7;
-            --input-bg: #0d1411;
+            /* Dark Theme: Monsoon Canopy, Night Backwaters & Luminous Kasavu Gold */
+            --bg: #07140F;
+            --bg-radial-1: rgba(34, 181, 123, 0.08);
+            --bg-radial-2: rgba(230, 184, 76, 0.07);
+            --surface: #0E2119;
+            --surface-elevated: #142C22;
+            --surface-hover: #1B3B2E;
+            --surface-accent-soft: rgba(34, 181, 123, 0.13);
+            --surface-gold-soft: rgba(230, 184, 76, 0.12);
+            --surface-gold-active: rgba(230, 184, 76, 0.20);
+            --surface-teal-soft: rgba(34, 168, 173, 0.13);
+            --surface-teal-active: rgba(34, 168, 173, 0.22);
+            --text-primary: #F2F7F4;
+            --text-secondary: #9BB5A8;
+            --text-muted: #658274;
+            --border: #1D3A2E;
+            --border-strong: #2B5242;
+            --border-accent: #227956;
+            --border-gold: #785B1E;
+            --border-teal: #1E6A6D;
+            --primary: #22B57B;
+            --primary-hover: #1B9967;
+            --primary-text: #5CE0AA;
+            --gold: #E6B84C;
+            --gold-text: #F2CB6B;
+            --teal: #22A8AD;
+            --teal-text: #5FD3D7;
+            --input-bg: #0A1913;
         }
 
         /* Hide default number input spinners for clean stepper UI */
@@ -97,8 +128,36 @@
 
         body {
             background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 8%, var(--bg-radial-1) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, var(--bg-radial-2) 0%, transparent 45%);
             color: var(--text-primary);
             transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Signature Kerala Kasavu Woven Gold Trim */
+        .kasavu-trim-top {
+            position: relative;
+        }
+        .kasavu-trim-top::before {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #C5911B 0px,
+                #C5911B 14px,
+                #F3D58D 14px,
+                #F3D58D 18px,
+                #9E7110 18px,
+                #9E7110 22px,
+                #F3D58D 22px,
+                #F3D58D 26px
+            );
+        }
+        .kasavu-sub-border {
+            border-bottom: 1px solid rgba(230, 184, 76, 0.45);
         }
 
         /* Semantic Theme Surface & Text Utilities */
@@ -121,14 +180,24 @@
             background-color: var(--surface-accent-soft) !important;
             border-color: var(--border-accent) !important;
         }
-        .theme-amber-card {
-            background-color: var(--surface-amber-soft);
-            border-color: var(--border-amber);
+        .theme-teal-card {
+            background-color: var(--surface-teal-soft);
+            border-color: var(--border-teal);
             transition: background-color 0.2s ease, border-color 0.2s ease;
         }
-        .theme-amber-active {
-            background-color: var(--surface-amber-active) !important;
-            border-color: #d97706 !important;
+        .theme-teal-active {
+            background-color: var(--surface-teal-active) !important;
+            border-color: var(--teal) !important;
+        }
+        .theme-gold-badge {
+            background-color: var(--surface-gold-soft);
+            color: var(--gold-text);
+            border-color: var(--border-gold);
+        }
+        .theme-teal-badge {
+            background-color: var(--surface-teal-soft);
+            color: var(--teal-text);
+            border-color: var(--border-teal);
         }
         .theme-text-primary {
             color: var(--text-primary);
@@ -166,6 +235,14 @@
         .theme-stepper-btn:hover {
             background-color: var(--surface-hover);
         }
+        .theme-primary-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .theme-primary-btn:hover {
+            background-color: var(--primary-hover);
+        }
         .theme-pill-group {
             background-color: var(--surface-elevated);
             border-color: var(--border-strong);
@@ -183,7 +260,7 @@
         }
         .theme-accent-badge {
             background-color: var(--surface-accent-soft);
-            color: var(--accent-text);
+            color: var(--primary-text);
             border-color: var(--border-accent);
         }
 
@@ -213,39 +290,43 @@
         })();
     </script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+<body class="min-h-screen flex flex-col antialiased selection:bg-kasavu-200 selection:text-emerald-950">
 
-    <!-- Top Navigation / Brand Header -->
-    <header class="bg-emerald-950 text-white border-b border-emerald-900 sticky top-0 z-30 shadow-sm">
+    <!-- Top Navigation / Kerala Brand Header -->
+    <header class="bg-emerald-950 text-white kasavu-trim-top kasavu-sub-border sticky top-0 z-30 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-800/80 border border-emerald-700 flex items-center justify-center text-emerald-300 shadow-inner">
-                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                <!-- Custom Kerala Kettuvallam & Coconut Palm Emblem -->
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-kasavu-400/60 flex items-center justify-center shadow-inner shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Sun / Kasavu Disc -->
+                        <circle cx="26" cy="12" r="5" fill="#E6B84C" fill-opacity="0.9"/>
+                        <!-- Coconut Palm Trunk & Fronds -->
+                        <path d="M11 26C11.5 20.5 13 15.5 15.5 11.5" stroke="#88E5BE" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C12.5 9.5 9 10.2 7 12.5" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C13.5 8 10.5 7 8 7.8" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C17.8 8.5 21 8.5 23 10.2" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C18.5 11 21 12.8 21.8 15" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <!-- Kettuvallam (Kerala Houseboat) -->
+                        <path d="M15 25.5C17.5 20.5 25.5 20.5 28.5 25.5H15Z" fill="#C5911B"/>
+                        <path d="M18.5 25.5C20 22 24 22 25.5 25.5" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M9 26.5H32L29.5 30H12L9 26.5Z" fill="#E6B84C"/>
+                        <!-- Backwater Ripples -->
+                        <path d="M7 33C11 32 14 34 18 33C22 32 25 34 29 33C31 32.5 32.5 32.8 34 33.2" stroke="#5FD3D7" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Kerala Tour Calculator</h1>
-                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-800 text-emerald-200 border border-emerald-700">
-                            Agent Pro
-                        </span>
-                    </div>
-                    <p class="text-xs text-emerald-300/80">Instant Itinerary Costing & WhatsApp Quote Builder</p>
+                    <h1 class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-kasavu-50">CalQuick</h1>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Theme Switcher Button -->
                 <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/80 transition active:scale-95 cursor-pointer">
-                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-amber-300 hidden"></i>
-                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-200"></i>
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-kasavu-100 border border-kasavu-400/35 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-kasavu-400 hidden"></i>
+                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-300"></i>
                     <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
-                </button>
-
-                <button id="resetBtnHeader" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/15 text-white border border-white/15 transition active:scale-95 cursor-pointer">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span>Reset</span>
                 </button>
             </div>
         </div>
@@ -265,12 +346,9 @@
                             <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
                                 <i data-lucide="map-pin" class="w-4 h-4"></i>
                             </div>
-                            <div>
-                                <h2 class="font-display font-bold theme-text-primary text-base">1. Destinations & Stay Nights</h2>
-                                <p class="text-xs theme-text-secondary">Select nights per destination (0 = skip)</p>
-                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">1. Destinations & Nights</h2>
                         </div>
-                        <span id="badgeTotalNights" class="px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-badge border">
+                        <span id="badgeTotalNights" class="px-2.5 py-1 rounded-full text-xs font-semibold theme-gold-badge border font-mono">
                             0 Nights
                         </span>
                     </div>
@@ -280,34 +358,43 @@
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="text-xs font-semibold uppercase tracking-wider theme-text-secondary flex items-center gap-1.5">
-                                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    <!-- Custom Heritage Kerala Roof SVG -->
+                                    <svg viewBox="0 0 20 20" class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <path d="M2 10L10 3.5L18 10" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M4.5 9.5V16.5H15.5V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.5 16.5V12.5H11.5V16.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
                                     Standard Hotel Destinations
                                 </span>
-                                <span class="text-xs theme-text-muted" id="hotelRateBadge">₹2,400 / room / night</span>
+                                <span class="text-xs theme-text-muted font-mono" id="hotelRateBadge">₹2,400 / room / night</span>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="standardDestinationsGrid">
-                                <!-- Injected dynamically for clean maintainability -->
+                                <!-- Injected dynamically -->
                             </div>
                         </div>
 
                         <!-- Houseboat Destination -->
                         <div class="pt-4 border-t theme-border">
                             <div class="flex items-center justify-between mb-3">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                                    <i data-lucide="ship" class="w-3.5 h-3.5 text-amber-500"></i>
-                                    Houseboat Stay
+                                <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-500 flex items-center gap-1.5">
+                                    <!-- Custom Kettuvallam Houseboat SVG -->
+                                    <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <path d="M5.5 12.5C7 8.5 13 8.5 14.5 12.5H5.5Z" stroke-linejoin="round"/>
+                                        <path d="M2.5 13H17.5L15.8 15.8H4.2L2.5 13Z" stroke-linejoin="round"/>
+                                        <path d="M3 18C6 17.3 8 18.7 11 18C13.5 17.4 15.5 18.4 17.5 18" stroke-linecap="round"/>
+                                    </svg>
+                                    Houseboat Destination
                                 </span>
-                                <span class="text-xs theme-text-muted" id="houseboatRateBadge">₹5,500 / bedroom / night</span>
+                                <span class="text-xs theme-text-muted font-mono" id="houseboatRateBadge">₹5,500 / bedroom / night</span>
                             </div>
 
-                            <div class="p-3.5 rounded-xl theme-amber-card border flex items-center justify-between gap-3" id="alleppeyCard">
+                            <div class="p-3.5 rounded-xl theme-teal-card border flex items-center justify-between gap-3" id="alleppeyCard">
                                 <div class="min-w-0">
-                                    <div class="font-semibold theme-text-primary text-sm flex items-center gap-1.5">
+                                    <div class="font-semibold theme-text-primary text-sm flex items-center gap-2">
                                         <span>Alleppey (Houseboat)</span>
-                                        <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-700 dark:text-amber-300">Backwaters</span>
+                                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md theme-teal-badge border">Kettuvallam</span>
                                     </div>
-                                    <p class="text-xs theme-text-secondary truncate">Private cruise & overnight stay</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" data-action="decrement" data-dest="alleppey"
@@ -315,9 +402,9 @@
                                         <i data-lucide="minus" class="w-4 h-4"></i>
                                     </button>
                                     <input type="number" id="nights-alleppey" data-dest="alleppey" value="0" min="0" max="30"
-                                        class="w-12 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        class="w-12 h-9 text-center font-bold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                     <button type="button" data-action="increment" data-dest="alleppey"
-                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white font-bold shadow-xs transition">
+                                        class="w-9 h-9 rounded-lg theme-primary-btn active:scale-95 flex items-center justify-center font-bold shadow-xs">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -333,15 +420,12 @@
                             <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
                                 <i data-lucide="users" class="w-4 h-4"></i>
                             </div>
-                            <div>
-                                <h2 class="font-display font-bold theme-text-primary text-base">2. Rooms, Bedrooms & Guests</h2>
-                                <p class="text-xs theme-text-secondary">Configure occupancy & base accommodation rates</p>
-                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">2. Rooms, Houseboat & Guests</h2>
                         </div>
                         <button type="button" id="toggleRatesBtn"
-                            class="inline-flex items-center gap-1 text-xs font-semibold theme-accent-badge hover:opacity-90 px-2.5 py-1.5 rounded-lg border transition">
+                            class="inline-flex items-center gap-1 text-xs font-semibold theme-gold-badge hover:opacity-90 px-2.5 py-1.5 rounded-lg border transition">
                             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                            <span>Edit Base Rates</span>
+                            <span>Edit Rates</span>
                             <i data-lucide="chevron-down" id="ratesChevron" class="w-3.5 h-3.5 transition-transform duration-200"></i>
                         </button>
                     </div>
@@ -351,19 +435,18 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <!-- Rooms / Houseboat Bedrooms -->
                             <div class="p-3.5 rounded-xl theme-card-item border flex flex-col justify-between">
-                                <label for="roomsInput" class="text-xs font-semibold theme-text-primary mb-1 block">
+                                <label for="roomsInput" class="text-xs font-semibold theme-text-primary mb-2.5 block">
                                     Rooms / Bedrooms
                                 </label>
-                                <p class="text-[11px] theme-text-secondary mb-3">Double occupancy base</p>
                                 <div class="flex items-center justify-between gap-2">
                                     <button type="button" id="decRooms"
                                         class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
                                         <i data-lucide="minus" class="w-4 h-4"></i>
                                     </button>
                                     <input type="number" id="roomsInput" value="1" min="1" max="50"
-                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        class="w-14 h-9 text-center font-bold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                     <button type="button" id="incRooms"
-                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        class="w-9 h-9 rounded-lg theme-primary-btn active:scale-95 flex items-center justify-center">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -371,19 +454,18 @@
 
                             <!-- Extra Persons -->
                             <div class="p-3.5 rounded-xl theme-card-item border flex flex-col justify-between">
-                                <label for="extraPersonsInput" class="text-xs font-semibold theme-text-primary mb-1 block">
-                                    Extra Persons / Beds
+                                <label for="extraPersonsInput" class="text-xs font-semibold theme-text-primary mb-2.5 block">
+                                    Extra Persons
                                 </label>
-                                <p class="text-[11px] theme-text-secondary mb-3">Charged per night</p>
                                 <div class="flex items-center justify-between gap-2">
                                     <button type="button" id="decExtra"
                                         class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
                                         <i data-lucide="minus" class="w-4 h-4"></i>
                                     </button>
                                     <input type="number" id="extraPersonsInput" value="0" min="0" max="50"
-                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        class="w-14 h-9 text-center font-bold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                     <button type="button" id="incExtra"
-                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        class="w-9 h-9 rounded-lg theme-primary-btn active:scale-95 flex items-center justify-center">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -391,25 +473,24 @@
 
                             <!-- Total Paying Pax (Auto-calculated, editable override) -->
                             <div class="p-3.5 rounded-xl theme-card-active border flex flex-col justify-between">
-                                <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center justify-between mb-2.5">
                                     <label for="totalPaxInput" class="text-xs font-semibold theme-text-primary">
-                                        Paying Guests (Pax)
+                                        Paying Guests
                                     </label>
                                     <button type="button" id="syncPaxBtn" title="Reset to (Rooms × 2) + Extra Persons"
-                                        class="hidden text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                                        class="hidden text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
                                         Auto
                                     </button>
                                 </div>
-                                <p class="text-[11px] theme-text-secondary mb-3" id="paxHintText">Default: (Rooms × 2) + Extra</p>
                                 <div class="flex items-center justify-between gap-2">
                                     <button type="button" id="decPax"
                                         class="w-9 h-9 rounded-lg theme-stepper-btn border active:scale-95 flex items-center justify-center">
                                         <i data-lucide="minus" class="w-4 h-4"></i>
                                     </button>
                                     <input type="number" id="totalPaxInput" value="2" min="1" max="100"
-                                        class="w-14 h-9 text-center font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                        class="w-14 h-9 text-center font-bold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                     <button type="button" id="incPax"
-                                        class="w-9 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                                        class="w-9 h-9 rounded-lg theme-primary-btn active:scale-95 flex items-center justify-center">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -420,9 +501,9 @@
                         <div id="rateSettingsPanel" class="hidden pt-4 border-t theme-border">
                             <div class="theme-card-item rounded-xl p-4 border space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <h3 class="text-xs font-bold uppercase tracking-wider theme-text-secondary">Base Tariff Settings (₹ / Night)</h3>
-                                    <button type="button" id="restoreDefaultRatesBtn" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium hover:underline">
-                                        Restore Defaults (2400 / 5500 / 750)
+                                    <h3 class="text-xs font-bold uppercase tracking-wider theme-text-secondary">Base Tariff Rates (₹ / Night)</h3>
+                                    <button type="button" id="restoreDefaultRatesBtn" class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
+                                        Reset Rates
                                     </button>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -433,7 +514,7 @@
                                         <div class="relative">
                                             <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
                                             <input type="number" id="hotelBaseRateInput" value="2400" min="0" step="100"
-                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                         </div>
                                     </div>
                                     <div>
@@ -443,7 +524,7 @@
                                         <div class="relative">
                                             <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
                                             <input type="number" id="houseboatBaseRateInput" value="5500" min="0" step="100"
-                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                         </div>
                                     </div>
                                     <div>
@@ -453,7 +534,7 @@
                                         <div class="relative">
                                             <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-text-muted text-sm font-medium">₹</span>
                                             <input type="number" id="extraPersonRateInput" value="750" min="0" step="50"
-                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                                class="w-full pl-7 pr-3 py-2 text-sm font-semibold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                                         </div>
                                     </div>
                                 </div>
@@ -469,17 +550,18 @@
                             <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
                                 <i data-lucide="car" class="w-4 h-4"></i>
                             </div>
-                            <div>
-                                <h2 class="font-display font-bold theme-text-primary text-base">3. Cab & Transfer Pricing</h2>
-                                <p class="text-xs theme-text-secondary">Client-specific vehicle pricing & notes</p>
-                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">3. Cab Pricing</h2>
                         </div>
 
                         <!-- Mode Toggle Pills -->
                         <div class="inline-flex p-1 rounded-xl theme-pill-group border">
-                            <button type="button" id="cabModeTotalBtn"
+                            <button type="button" id="cabModeRouteBtn"
                                 class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition">
-                                Total Trip Cost
+                                Route Slab
+                            </button>
+                            <button type="button" id="cabModeTotalBtn"
+                                class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition">
+                                Total Cost
                             </button>
                             <button type="button" id="cabModePerDayBtn"
                                 class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition">
@@ -489,15 +571,80 @@
                     </div>
 
                     <div class="p-5 space-y-4">
+                        <!-- Mode 0: Route-Based Swift / Ertiga Pricing -->
+                        <div id="cabRouteModeContainer" class="space-y-4">
+                            <!-- Vehicle Selector -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="text-xs font-semibold theme-text-primary">Vehicle</label>
+                                    <span class="text-[11px] theme-text-secondary">Pickup from Kochi</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="vehicleSwiftBtn"
+                                        class="p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-active">
+                                        <span class="font-display font-bold text-sm theme-text-primary">Swift</span>
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-bold theme-accent-badge border">Base</span>
+                                    </button>
+                                    <button type="button" id="vehicleErtigaBtn"
+                                        class="p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-item">
+                                        <span class="font-display font-bold text-sm theme-text-primary">Ertiga</span>
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-bold theme-gold-badge border font-mono">+₹3,000</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 3 Route Tariff Tiers -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="text-xs font-semibold theme-text-primary">Route Slab</label>
+                                    <span id="routeAutoSyncBadge" class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Auto-matched</span>
+                                </div>
+                                <div class="space-y-2.5" id="routeTierCards">
+                                    <button type="button" data-route-tier="1"
+                                        class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-active">
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-sm theme-text-primary">Kochi – Munnar – Thekkady – Alleppey</div>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <div id="tier1PriceLabel" class="font-mono font-bold text-base theme-text-primary">₹10,000</div>
+                                            <div class="text-[10px] theme-text-muted font-mono">Swift ₹10k · Ertiga ₹13k</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" data-route-tier="2"
+                                        class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-item">
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-sm theme-text-primary">Continue to Varkala</div>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <div id="tier2PriceLabel" class="font-mono font-bold text-base theme-text-primary">₹13,000</div>
+                                            <div class="text-[10px] theme-text-muted font-mono">Swift ₹13k · Ertiga ₹16k</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" data-route-tier="3"
+                                        class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-item">
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-sm theme-text-primary">Continue to Kollam / Trivandrum</div>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <div id="tier3PriceLabel" class="font-mono font-bold text-base theme-text-primary">₹17,000</div>
+                                            <div class="text-[10px] theme-text-muted font-mono">Swift ₹17k · Ertiga ₹20k</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Mode A: Total Cab Cost -->
-                        <div id="cabTotalModeContainer">
+                        <div id="cabTotalModeContainer" class="hidden">
                             <label for="cabTotalInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
-                                Total Cab Cost for Entire Trip (₹)
+                                Total Cab Cost for Trip (₹)
                             </label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
                                 <input type="number" id="cabTotalInput" value="0" min="0" step="100" placeholder="0"
-                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold font-mono theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             </div>
                         </div>
 
@@ -507,26 +654,25 @@
                                 <label for="cabPerDayInput" class="text-xs font-semibold theme-text-primary">
                                     Per-Day Cab Rate (₹)
                                 </label>
-                                <span class="text-xs font-medium theme-accent-badge px-2 py-0.5 rounded-md border" id="cabDaysMultiplierLabel">
+                                <span class="text-xs font-medium theme-accent-badge px-2 py-0.5 rounded-md border font-mono" id="cabDaysMultiplierLabel">
                                     × 0 Trip Days = ₹0
                                 </span>
                             </div>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
                                 <input type="number" id="cabPerDayInput" value="0" min="0" step="100" placeholder="0"
-                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    class="w-full pl-8 pr-4 py-2.5 text-base font-bold font-mono theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             </div>
-                            <p class="text-[11px] theme-text-secondary">Automatically multiplied by Total Trip Days (Total Nights + 1).</p>
                         </div>
 
                         <!-- Optional Vehicle Type / Notes -->
                         <div>
                             <label for="vehicleNotesInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
-                                Vehicle Type & Transfer Notes <span class="theme-text-muted font-normal">(Optional)</span>
+                                Vehicle Type / Notes <span class="theme-text-muted font-normal">(Optional)</span>
                             </label>
                             <div class="relative">
                                 <i data-lucide="file-text" class="w-4 h-4 theme-text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="vehicleNotesInput" placeholder="Enter vehicle type and pickup/drop details"
+                                <input type="text" id="vehicleNotesInput" placeholder="Vehicle Notes"
                                     class="w-full pl-10 pr-4 py-2.5 text-sm theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             </div>
                         </div>
@@ -536,27 +682,23 @@
                 <!-- 4. Optional Add-ons & Agent Margin -->
                 <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
                     <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg theme-gold-badge border flex items-center justify-center">
                             <i data-lucide="badge-indian-rupee" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <h2 class="font-display font-bold theme-text-primary text-base">4. Add-ons & Agent Profit Margin</h2>
-                            <p class="text-xs theme-text-secondary">Sightseeing extras & your agency markup</p>
-                        </div>
+                        <h2 class="font-display font-bold theme-text-primary text-base">4. Add-ons & Agent Margin</h2>
                     </div>
 
                     <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <!-- Extra Sightseeing / Misc Charges -->
                         <div>
                             <label for="addonsInput" class="block text-xs font-semibold theme-text-primary mb-1.5">
-                                Sightseeing / Tickets / Misc (₹)
+                                Sightseeing / Entry Tickets / Misc (₹)
                             </label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
                                 <input type="number" id="addonsInput" value="0" min="0" step="100" placeholder="0"
-                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold font-mono theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             </div>
-                            <p class="text-[11px] theme-text-secondary mt-1">Optional activity & entry ticket charges</p>
                         </div>
 
                         <!-- Agent Markup / Profit Margin -->
@@ -579,9 +721,9 @@
                             <div class="relative">
                                 <span id="marginPrefixSymbol" class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-secondary font-semibold">₹</span>
                                 <input type="number" id="marginInput" value="0" min="0" step="1" placeholder="0"
-                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    class="w-full pl-8 pr-4 py-2.5 text-sm font-bold font-mono theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             </div>
-                            <p class="text-[11px] theme-text-secondary mt-1" id="marginCalculatedHint">Added directly to package total</p>
+                            <p class="text-[11px] theme-text-secondary mt-1" id="marginCalculatedHint">Fixed amount</p>
                         </div>
                     </div>
                 </section>
@@ -590,43 +732,49 @@
 
             <!-- RIGHT COLUMN: Sticky Live Quote Summary Box (5 cols on lg) -->
             <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-                <section class="bg-emerald-950 text-white rounded-2xl shadow-xl border border-emerald-800/80 overflow-hidden">
-                    <!-- Summary Header -->
-                    <div class="px-5 py-4 bg-emerald-900/70 border-b border-emerald-800/80 flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 block">Live Package Estimate</span>
-                            <h2 class="font-display font-bold text-lg text-white">Quote Summary</h2>
+                <section class="bg-emerald-950 text-white rounded-2xl shadow-xl border border-kasavu-400/35 kasavu-trim-top overflow-hidden">
+                    <!-- Summary Header with Subtle Translucent Palm & Backwater Wave Corner Motif -->
+                    <div class="relative px-5 py-4 bg-emerald-900/75 border-b border-emerald-800/80 flex items-center justify-between overflow-hidden">
+                        <svg viewBox="0 0 120 70" class="absolute right-0 bottom-0 w-28 h-16 text-kasavu-400/15 pointer-events-none" fill="none" aria-hidden="true">
+                            <path d="M92 68C93 48 98 32 108 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M108 18C96 12 83 14 75 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M108 18C102 6 90 4 81 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M108 18C115 10 122 12 126 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M10 64C35 58 60 70 85 64C100 60 112 64 122 63" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div class="relative z-10">
+                            <h2 class="font-serif font-bold text-lg text-kasavu-50">Quote Summary</h2>
                         </div>
-                        <div class="text-right">
-                            <span id="summaryDurationBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-800 text-emerald-100 border border-emerald-600/60">
-                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i>
+                        <div class="relative z-10 text-right">
+                            <span id="summaryDurationBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-800/90 text-kasavu-100 border border-kasavu-400/40 font-mono">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-kasavu-400"></i>
                                 0 Nights / 0 Days
                             </span>
                         </div>
                     </div>
 
                     <!-- Active Route Pill Bar -->
-                    <div class="px-5 py-3 bg-emerald-900/30 border-b border-emerald-800/50">
-                        <div id="activeRouteDisplay" class="text-xs text-emerald-200/90 leading-relaxed">
-                            <span class="text-emerald-400/70 italic">Select nights at any destination to build route...</span>
+                    <div class="px-5 py-3 bg-emerald-900/35 border-b border-emerald-800/60">
+                        <div id="activeRouteDisplay" class="text-xs text-emerald-100/90 leading-relaxed">
+                            <span class="text-emerald-300/70">No destinations selected</span>
                         </div>
                     </div>
 
                     <!-- Cost Breakdown List -->
                     <div class="p-5 space-y-3.5 text-sm">
                         <!-- Nights & Occupancy Quick Stats -->
-                        <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-emerald-900/40 border border-emerald-800/60 text-center">
+                        <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-emerald-900/45 border border-emerald-800/70 text-center">
                             <div>
-                                <span class="block text-[11px] text-emerald-300/80">Hotel Nights</span>
-                                <span id="statHotelNights" class="font-bold text-base text-white">0</span>
+                                <span class="block text-[11px] text-emerald-300/85">Hotel Nights</span>
+                                <span id="statHotelNights" class="font-bold font-mono text-base text-white">0</span>
                             </div>
-                            <div class="border-x border-emerald-800/70">
-                                <span class="block text-[11px] text-emerald-300/80">Houseboat</span>
-                                <span id="statHouseboatNights" class="font-bold text-base text-amber-300">0</span>
+                            <div class="border-x border-emerald-800/80">
+                                <span class="block text-[11px] text-emerald-300/85">Houseboat</span>
+                                <span id="statHouseboatNights" class="font-bold font-mono text-base text-kasavu-400">0</span>
                             </div>
                             <div>
-                                <span class="block text-[11px] text-emerald-300/80">Rooms / Extra</span>
-                                <span id="statRoomsExtra" class="font-bold text-base text-white">1R + 0E</span>
+                                <span class="block text-[11px] text-emerald-300/85">Rooms / Extra</span>
+                                <span id="statRoomsExtra" class="font-bold font-mono text-base text-white">1R + 0E</span>
                             </div>
                         </div>
 
@@ -634,60 +782,59 @@
                         <div class="space-y-2.5 pt-1">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-emerald-100 font-medium">Standard Hotels</span>
-                                    <span id="hotelFormulaHint" class="block text-[11px] text-emerald-300/70">0 nights × ₹2,400/night</span>
+                                    <span class="text-emerald-50 font-medium">Standard Hotels</span>
+                                    <span id="hotelFormulaHint" class="block text-[11px] text-emerald-300/75 font-mono">0 nights × ₹2,400/night</span>
                                 </div>
-                                <span id="costHotel" class="font-semibold text-white tabular-nums">₹0</span>
+                                <span id="costHotel" class="font-semibold font-mono text-white tabular-nums">₹0</span>
                             </div>
 
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-emerald-100 font-medium">Alleppey Houseboat</span>
-                                    <span id="houseboatFormulaHint" class="block text-[11px] text-emerald-300/70">0 nights × ₹5,500/night</span>
+                                    <span class="text-emerald-50 font-medium">Alleppey Houseboat</span>
+                                    <span id="houseboatFormulaHint" class="block text-[11px] text-emerald-300/75 font-mono">0 nights × ₹5,500/night</span>
                                 </div>
-                                <span id="costHouseboat" class="font-semibold text-white tabular-nums">₹0</span>
+                                <span id="costHouseboat" class="font-semibold font-mono text-white tabular-nums">₹0</span>
                             </div>
 
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-emerald-100 font-medium">Cab & Transfers</span>
-                                    <span id="cabFormulaHint" class="block text-[11px] text-emerald-300/70">Total trip cab charge</span>
+                                    <span class="text-emerald-50 font-medium">Cab Charges</span>
+                                    <span id="cabFormulaHint" class="block text-[11px] text-emerald-300/75">Swift · Kochi – Munnar – Thekkady – Alleppey</span>
                                 </div>
-                                <span id="costCab" class="font-semibold text-white tabular-nums">₹0</span>
+                                <span id="costCab" class="font-semibold font-mono text-white tabular-nums">₹0</span>
                             </div>
 
                             <div id="rowAddons" class="hidden flex items-center justify-between gap-2">
-                                <span class="text-emerald-100 font-medium">Sightseeing / Add-ons</span>
-                                <span id="costAddons" class="font-semibold text-white tabular-nums">₹0</span>
+                                <span class="text-emerald-50 font-medium">Sightseeing / Misc</span>
+                                <span id="costAddons" class="font-semibold font-mono text-white tabular-nums">₹0</span>
                             </div>
 
-                            <div id="rowMargin" class="hidden flex items-center justify-between gap-2 text-emerald-300">
+                            <div id="rowMargin" class="hidden flex items-center justify-between gap-2 text-kasavu-400">
                                 <span id="marginRowLabel" class="font-medium">Agent Margin</span>
-                                <span id="costMargin" class="font-semibold tabular-nums">+ ₹0</span>
+                                <span id="costMargin" class="font-semibold font-mono tabular-nums">+ ₹0</span>
                             </div>
                         </div>
 
                         <!-- Divider -->
-                        <div class="border-t border-emerald-800/80 pt-4 mt-2">
+                        <div class="border-t border-kasavu-400/25 pt-4 mt-2">
                             <div class="flex items-baseline justify-between">
                                 <div>
-                                    <span class="text-xs uppercase tracking-wider font-semibold text-emerald-300 block">Grand Total Package</span>
-                                    <span class="text-[11px] text-emerald-300/70">All-inclusive client quote</span>
+                                    <span class="text-xs uppercase tracking-wider font-semibold text-kasavu-400 block">Grand Total</span>
                                 </div>
-                                <span id="grandTotalDisplay" class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight tabular-nums">
+                                <span id="grandTotalDisplay" class="font-serif font-extrabold text-3xl sm:text-4xl text-white tracking-tight tabular-nums">
                                     ₹0
                                 </span>
                             </div>
 
                             <!-- Per-Person Highlight Pill -->
-                            <div class="mt-3 p-3 rounded-xl bg-emerald-900/70 border border-emerald-700/70 flex items-center justify-between">
+                            <div class="mt-3 p-3 rounded-xl bg-emerald-900/75 border border-kasavu-400/35 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
-                                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-300"></i>
-                                    <span class="text-xs font-medium text-emerald-100">
-                                        Per-Person Price <span id="paxCountLabel" class="text-emerald-300">(2 Pax)</span>
+                                    <i data-lucide="user-check" class="w-4 h-4 text-kasavu-400"></i>
+                                    <span class="text-xs font-medium text-emerald-50">
+                                        Per-Person <span id="paxCountLabel" class="text-kasavu-400 font-mono">(2 Pax)</span>
                                     </span>
                                 </div>
-                                <span id="perPersonDisplay" class="font-display font-bold text-lg text-amber-300 tabular-nums">
+                                <span id="perPersonDisplay" class="font-mono font-bold text-lg text-kasavu-400 tabular-nums">
                                     ₹0
                                 </span>
                             </div>
@@ -696,21 +843,21 @@
                         <!-- Action Buttons -->
                         <div class="pt-2 space-y-2.5">
                             <button type="button" id="copyQuoteBtn"
-                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-emerald-950 font-display font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition cursor-pointer">
+                                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-kasavu-500 to-kasavu-400 hover:from-kasavu-400 hover:to-kasavu-400 active:scale-[0.99] text-emerald-950 font-display font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition cursor-pointer">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
-                                <span>Copy Client Quote (WhatsApp)</span>
+                                <span>Copy Client Quote</span>
                             </button>
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <button type="button" id="previewQuoteBtn"
-                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/70 font-medium text-xs flex items-center justify-center gap-1.5 transition">
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/85 hover:bg-emerald-800 text-kasavu-100 border border-emerald-700/80 font-medium text-xs flex items-center justify-center gap-1.5 transition">
                                     <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                                     <span>Preview Quote</span>
                                 </button>
                                 <button type="button" id="resetBtnSummary"
-                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-800/80 font-medium text-xs flex items-center justify-center gap-1.5 transition">
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/45 hover:bg-emerald-900/85 text-emerald-200 border border-emerald-800/80 font-medium text-xs flex items-center justify-center gap-1.5 transition">
                                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                    <span>Reset All</span>
+                                    <span>Reset</span>
                                 </button>
                             </div>
                         </div>
@@ -722,12 +869,12 @@
     </main>
 
     <!-- WhatsApp Quote Preview Modal -->
-    <div id="quotePreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
-        <div class="theme-surface rounded-2xl max-w-lg w-full shadow-2xl border overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div id="quotePreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+        <div class="theme-surface rounded-2xl max-w-lg w-full shadow-2xl border border-kasavu-400/40 kasavu-trim-top overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div class="px-5 py-4 bg-emerald-950 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
-                    <h3 class="font-display font-bold text-base">WhatsApp Quote Preview</h3>
+                    <i data-lucide="message-square" class="w-4 h-4 text-kasavu-400"></i>
+                    <h3 class="font-serif font-bold text-base text-kasavu-50">Client Quote Preview</h3>
                 </div>
                 <button type="button" id="closeModalBtn" class="p-1 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-900 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -743,9 +890,9 @@
                         Close
                     </button>
                     <button type="button" id="copyFromModalBtn"
-                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white flex items-center gap-2 shadow-sm transition">
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold theme-primary-btn flex items-center gap-2 shadow-sm">
                         <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span>Copy to Clipboard</span>
+                        <span>Copy Client Quote</span>
                     </button>
                 </div>
             </div>
@@ -755,11 +902,11 @@
     <!-- Confirmation Toast Notification -->
     <div id="toastNotification"
         class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
-            <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <div class="bg-emerald-950 text-kasavu-50 px-4 py-3 rounded-xl shadow-xl border border-kasavu-400/45 flex items-center gap-2.5 text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-kasavu-400/20 text-kasavu-400 flex items-center justify-center shrink-0">
                 <i data-lucide="check" class="w-4 h-4"></i>
             </div>
-            <span id="toastMessage">Client quote copied to clipboard!</span>
+            <span id="toastMessage">Client quote copied</span>
         </div>
     </div>
 
@@ -800,13 +947,33 @@
 
         // Standard Hotel Destinations metadata
         const STANDARD_DESTINATIONS = [
-            { id: 'kochi', name: 'Kochi', tag: 'Port & Heritage' },
-            { id: 'munnar', name: 'Munnar', tag: 'Tea Hills' },
-            { id: 'thekkady', name: 'Thekkady', tag: 'Wildlife & Spice' },
-            { id: 'varkala', name: 'Varkala', tag: 'Cliff Beach' },
-            { id: 'kollam', name: 'Kollam', tag: 'Ashtamudi Lake' },
-            { id: 'trivandrum', name: 'Trivandrum', tag: 'Capital & Kovalam' }
+            { id: 'kochi', name: 'Kochi' },
+            { id: 'munnar', name: 'Munnar' },
+            { id: 'thekkady', name: 'Thekkady' },
+            { id: 'varkala', name: 'Varkala' },
+            { id: 'kollam', name: 'Kollam' },
+            { id: 'trivandrum', name: 'Trivandrum' }
         ];
+
+        // Route-Based Cab Tariff Configuration (Pickup from Kochi)
+        const ROUTE_TARIFF_TIERS = {
+            1: {
+                id: 1,
+                title: 'Kochi – Munnar – Thekkady – Alleppey',
+                swiftBase: 10000
+            },
+            2: {
+                id: 2,
+                title: 'Continue to Varkala',
+                swiftBase: 13000
+            },
+            3: {
+                id: 3,
+                title: 'Continue to Kollam / Trivandrum',
+                swiftBase: 17000
+            }
+        };
+        const ERTIGA_SURCHARGE = 3000;
 
         // Default application state
         const getDefaultState = () => ({
@@ -828,7 +995,10 @@
                 houseboatBase: 5500,
                 extraPerson: 750
             },
-            cabMode: 'total', // 'total' | 'perDay'
+            cabMode: 'route', // 'route' | 'total' | 'perDay'
+            cabVehicle: 'swift', // 'swift' | 'ertiga'
+            cabRouteTier: 1, // 1 | 2 | 3
+            cabRouteManualOverride: false,
             cabTotalCost: 0,
             cabPerDayRate: 0,
             vehicleNotes: '',
@@ -852,7 +1022,6 @@
                 <div id="card-${dest.id}" class="p-3 rounded-xl theme-card-item border flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="font-semibold theme-text-primary text-sm truncate">${dest.name}</div>
-                        <div class="text-[11px] theme-text-secondary truncate">${dest.tag}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" data-action="decrement" data-dest="${dest.id}" aria-label="Decrease ${dest.name} nights"
@@ -861,9 +1030,9 @@
                         </button>
                         <input type="number" id="nights-${dest.id}" data-dest="${dest.id}" value="0" min="0" max="30"
                             aria-label="${dest.name} nights"
-                            class="w-11 h-8 text-center text-sm font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            class="w-11 h-8 text-center text-sm font-bold font-mono theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
                         <button type="button" data-action="increment" data-dest="${dest.id}" aria-label="Increase ${dest.name} nights"
-                            class="w-8 h-8 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:scale-95 flex items-center justify-center text-white transition">
+                            class="w-8 h-8 rounded-lg theme-primary-btn active:scale-95 flex items-center justify-center">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -891,9 +1060,16 @@
             const totalHouseboatCost = houseboatNights * houseboatPerNightRate;
 
             // Cab Cost
-            const totalCabCost = state.cabMode === 'total'
-                ? Math.max(0, state.cabTotalCost)
-                : Math.max(0, state.cabPerDayRate) * totalDays;
+            let totalCabCost = 0;
+            if (state.cabMode === 'route') {
+                const tier = ROUTE_TARIFF_TIERS[state.cabRouteTier] || ROUTE_TARIFF_TIERS[1];
+                const vehicleUpcharge = state.cabVehicle === 'ertiga' ? ERTIGA_SURCHARGE : 0;
+                totalCabCost = tier.swiftBase + vehicleUpcharge;
+            } else if (state.cabMode === 'total') {
+                totalCabCost = Math.max(0, state.cabTotalCost);
+            } else {
+                totalCabCost = Math.max(0, state.cabPerDayRate) * totalDays;
+            }
 
             // Add-ons
             const addonsCost = Math.max(0, state.addonsCost);
@@ -962,9 +1138,9 @@
             }
             if (alleppeyCard) {
                 if (state.nights.alleppey > 0) {
-                    alleppeyCard.classList.add('theme-amber-active');
+                    alleppeyCard.classList.add('theme-teal-active');
                 } else {
-                    alleppeyCard.classList.remove('theme-amber-active');
+                    alleppeyCard.classList.remove('theme-teal-active');
                 }
             }
 
@@ -974,14 +1150,11 @@
             document.getElementById('totalPaxInput').value = state.totalPax;
 
             const syncPaxBtn = document.getElementById('syncPaxBtn');
-            const paxHintText = document.getElementById('paxHintText');
             const defaultPax = (state.rooms * 2) + state.extraPersons;
             if (state.paxManuallyOverridden && state.totalPax !== defaultPax) {
                 syncPaxBtn.classList.remove('hidden');
-                paxHintText.textContent = `Custom override (Default: ${defaultPax})`;
             } else {
                 syncPaxBtn.classList.add('hidden');
-                paxHintText.textContent = `Default: (Rooms × 2) + Extra`;
             }
 
             // Rate badges & inputs
@@ -992,22 +1165,52 @@
             document.getElementById('extraPersonRateInput').value = state.rates.extraPerson;
 
             // Cab Mode UI
+            const cabRouteBtn = document.getElementById('cabModeRouteBtn');
             const cabTotalBtn = document.getElementById('cabModeTotalBtn');
             const cabPerDayBtn = document.getElementById('cabModePerDayBtn');
+            const cabRouteContainer = document.getElementById('cabRouteModeContainer');
             const cabTotalContainer = document.getElementById('cabTotalModeContainer');
             const cabPerDayContainer = document.getElementById('cabPerDayModeContainer');
 
-            if (state.cabMode === 'total') {
-                cabTotalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition';
-                cabPerDayBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition';
-                cabTotalContainer.classList.remove('hidden');
-                cabPerDayContainer.classList.add('hidden');
+            const activeTabClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition';
+            const inactiveTabClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition';
+
+            cabRouteBtn.className = state.cabMode === 'route' ? activeTabClass : inactiveTabClass;
+            cabTotalBtn.className = state.cabMode === 'total' ? activeTabClass : inactiveTabClass;
+            cabPerDayBtn.className = state.cabMode === 'perDay' ? activeTabClass : inactiveTabClass;
+
+            cabRouteContainer.classList.toggle('hidden', state.cabMode !== 'route');
+            cabTotalContainer.classList.toggle('hidden', state.cabMode !== 'total');
+            cabPerDayContainer.classList.toggle('hidden', state.cabMode !== 'perDay');
+
+            // Vehicle & Route Tier Cards UI
+            const swiftBtn = document.getElementById('vehicleSwiftBtn');
+            const ertigaBtn = document.getElementById('vehicleErtigaBtn');
+            const surcharge = state.cabVehicle === 'ertiga' ? ERTIGA_SURCHARGE : 0;
+
+            if (state.cabVehicle === 'swift') {
+                swiftBtn.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-active';
+                ertigaBtn.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-item';
             } else {
-                cabPerDayBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition';
-                cabTotalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition';
-                cabPerDayContainer.classList.remove('hidden');
-                cabTotalContainer.classList.add('hidden');
+                ertigaBtn.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-active';
+                swiftBtn.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-item';
             }
+
+            document.getElementById('tier1PriceLabel').textContent = formatINR(ROUTE_TARIFF_TIERS[1].swiftBase + surcharge);
+            document.getElementById('tier2PriceLabel').textContent = formatINR(ROUTE_TARIFF_TIERS[2].swiftBase + surcharge);
+            document.getElementById('tier3PriceLabel').textContent = formatINR(ROUTE_TARIFF_TIERS[3].swiftBase + surcharge);
+
+            document.querySelectorAll('#routeTierCards button[data-route-tier]').forEach(btn => {
+                const tierId = Number(btn.dataset.routeTier);
+                if (tierId === state.cabRouteTier) {
+                    btn.className = 'w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-active';
+                } else {
+                    btn.className = 'w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-item';
+                }
+            });
+
+            const autoSyncBadge = document.getElementById('routeAutoSyncBadge');
+            autoSyncBadge.textContent = state.cabRouteManualOverride ? 'Manual slab selected' : 'Auto-matched to itinerary';
 
             document.getElementById('cabDaysMultiplierLabel').textContent =
                 `× ${calc.totalDays} Trip Day${calc.totalDays === 1 ? '' : 's'} = ${formatINR(calc.totalCabCost)}`;
@@ -1022,21 +1225,21 @@
                 marginFixedBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition';
                 marginPercentBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition';
                 marginPrefix.textContent = '₹';
-                marginHint.textContent = 'Fixed markup added to package total';
+                marginHint.textContent = 'Fixed amount';
             } else {
                 marginPercentBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition';
                 marginFixedBtn.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition';
                 marginPrefix.textContent = '%';
                 marginHint.textContent = state.marginValue > 0
-                    ? `${state.marginValue}% markup = +${formatINR(calc.marginAmount)}`
-                    : 'Percentage calculated on subtotal';
+                    ? `${state.marginValue}% = +${formatINR(calc.marginAmount)}`
+                    : 'Percentage on subtotal';
             }
 
             // Badges & Summary Box
             const durationText = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'} / ${calc.totalDays} Day${calc.totalDays === 1 ? '' : 's'}`;
             document.getElementById('badgeTotalNights').textContent = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'}`;
             document.getElementById('summaryDurationBadge').innerHTML = `
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i>
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-kasavu-400"></i>
                 ${durationText}
             `;
 
@@ -1053,10 +1256,10 @@
 
             const routeContainer = document.getElementById('activeRouteDisplay');
             if (activeStops.length > 0) {
-                routeContainer.innerHTML = `<span class="font-semibold text-emerald-300">Route:</span> ` +
-                    activeStops.map(stop => `<span class="inline-block bg-emerald-800/80 text-white px-2 py-0.5 rounded-md text-[11px] font-medium mr-1 mb-1 border border-emerald-700/70">${stop}</span>`).join(' → ');
+                routeContainer.innerHTML = `<span class="font-semibold text-kasavu-400">Route:</span> ` +
+                    activeStops.map(stop => `<span class="inline-block bg-emerald-800/85 text-kasavu-50 px-2 py-0.5 rounded-md text-[11px] font-medium mr-1 mb-1 border border-kasavu-400/30">${stop}</span>`).join(' → ');
             } else {
-                routeContainer.innerHTML = `<span class="text-emerald-400/70 italic">Select nights at any destination to build route...</span>`;
+                routeContainer.innerHTML = `<span class="text-emerald-300/70">No destinations selected</span>`;
             }
 
             // Summary Stats
@@ -1073,9 +1276,16 @@
                 `${calc.houseboatNights} night${calc.houseboatNights === 1 ? '' : 's'} × ${formatINR(calc.houseboatPerNightRate)}/night`;
             document.getElementById('costHouseboat').textContent = formatINR(calc.totalHouseboatCost);
 
-            document.getElementById('cabFormulaHint').textContent = state.cabMode === 'total'
-                ? (state.vehicleNotes ? state.vehicleNotes : 'Total trip cab charge')
-                : `${formatINR(state.cabPerDayRate)}/day × ${calc.totalDays} day${calc.totalDays === 1 ? '' : 's'}`;
+            const activeVehicleName = state.cabVehicle === 'ertiga' ? 'Ertiga' : 'Swift';
+            const activeTierTitle = (ROUTE_TARIFF_TIERS[state.cabRouteTier] || ROUTE_TARIFF_TIERS[1]).title;
+
+            if (state.cabMode === 'route') {
+                document.getElementById('cabFormulaHint').textContent = `${activeVehicleName} · ${activeTierTitle}`;
+            } else if (state.cabMode === 'total') {
+                document.getElementById('cabFormulaHint').textContent = state.vehicleNotes ? state.vehicleNotes : 'Total trip cab charge';
+            } else {
+                document.getElementById('cabFormulaHint').textContent = `${formatINR(state.cabPerDayRate)}/day × ${calc.totalDays} day${calc.totalDays === 1 ? '' : 's'}`;
+            }
             document.getElementById('costCab').textContent = formatINR(calc.totalCabCost);
 
             // Conditional Add-ons Row
@@ -1136,9 +1346,17 @@
                 occupancyParts.push(`${calc.extraPersons} Extra Person${calc.extraPersons > 1 ? 's' : ''}`);
             }
 
-            const vehicleLine = state.vehicleNotes.trim()
-                ? `• *Transport*: ${state.vehicleNotes.trim()}`
-                : (calc.totalCabCost > 0 ? '• *Transport*: Private AC Cab for all transfers & sightseeing' : '');
+            let vehicleLine = '';
+            if (state.cabMode === 'route') {
+                const vName = state.cabVehicle === 'ertiga' ? 'Ertiga' : 'Swift';
+                const rTitle = (ROUTE_TARIFF_TIERS[state.cabRouteTier] || ROUTE_TARIFF_TIERS[1]).title;
+                const extraNote = state.vehicleNotes.trim() ? ` (${state.vehicleNotes.trim()})` : '';
+                vehicleLine = `• *Transport*: Private AC ${vName} — ${rTitle}${extraNote}`;
+            } else if (state.vehicleNotes.trim()) {
+                vehicleLine = `• *Transport*: ${state.vehicleNotes.trim()}`;
+            } else if (calc.totalCabCost > 0) {
+                vehicleLine = '• *Transport*: Private AC Cab for all transfers & sightseeing';
+            }
 
             const inclusions = [
                 '• Daily Breakfast at Hotels',
@@ -1218,6 +1436,18 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
             }
         }
 
+        // Auto-select matching Route Tier when destination nights change
+        function syncRouteTierFromDestinations() {
+            if (state.cabRouteManualOverride) return;
+            if ((state.nights.kollam || 0) > 0 || (state.nights.trivandrum || 0) > 0) {
+                state.cabRouteTier = 3;
+            } else if ((state.nights.varkala || 0) > 0) {
+                state.cabRouteTier = 2;
+            } else {
+                state.cabRouteTier = 1;
+            }
+        }
+
         // Reset entire form to clean defaults
         function resetAll() {
             state = getDefaultState();
@@ -1247,6 +1477,8 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
                 } else if (action === 'decrement') {
                     state.nights[dest] = Math.max(0, current - 1);
                 }
+                state.cabRouteManualOverride = false;
+                syncRouteTierFromDestinations();
                 updateUI();
             });
 
@@ -1255,6 +1487,8 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
                     const dest = e.target.dataset.dest;
                     const val = Math.max(0, Math.min(30, parseInt(e.target.value, 10) || 0));
                     state.nights[dest] = val;
+                    state.cabRouteManualOverride = false;
+                    syncRouteTierFromDestinations();
                     updateUI();
                 }
             });
@@ -1345,6 +1579,10 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
             });
 
             // Cab Mode Toggles & Inputs
+            document.getElementById('cabModeRouteBtn').addEventListener('click', () => {
+                state.cabMode = 'route';
+                updateUI();
+            });
             document.getElementById('cabModeTotalBtn').addEventListener('click', () => {
                 state.cabMode = 'total';
                 updateUI();
@@ -1352,6 +1590,21 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
             document.getElementById('cabModePerDayBtn').addEventListener('click', () => {
                 state.cabMode = 'perDay';
                 updateUI();
+            });
+            document.getElementById('vehicleSwiftBtn').addEventListener('click', () => {
+                state.cabVehicle = 'swift';
+                updateUI();
+            });
+            document.getElementById('vehicleErtigaBtn').addEventListener('click', () => {
+                state.cabVehicle = 'ertiga';
+                updateUI();
+            });
+            document.querySelectorAll('#routeTierCards button[data-route-tier]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.cabRouteTier = Number(btn.dataset.routeTier);
+                    state.cabRouteManualOverride = true;
+                    updateUI();
+                });
             });
             document.getElementById('cabTotalInput').addEventListener('input', (e) => {
                 state.cabTotalCost = Math.max(0, parseFloat(e.target.value) || 0);
@@ -1410,7 +1663,6 @@ _Rates are subject to availability at the time of confirmation. Let us know if y
                 closeModal();
             });
 
-            document.getElementById('resetBtnHeader').addEventListener('click', resetAll);
             document.getElementById('resetBtnSummary').addEventListener('click', resetAll);
         }
 
